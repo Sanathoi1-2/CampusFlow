@@ -1,0 +1,19 @@
+# Dependencies and builds
+node_modules/
+dist/
+coverage/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Student data and login files can hold passwords
+*.csv
+server/uploads/
+
+# Local clutter
+*.log
+*.zip
+.DS_Store
+.vercel/
