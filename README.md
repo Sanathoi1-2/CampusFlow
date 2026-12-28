@@ -39,7 +39,7 @@ After seeding, use the relevant role tab on the login form:
 | Role | Email | Password |
 |---|---|---|
 | College Admin | `admin@campusflow.app` | `Campus@123` |
-| Faculty | `faculty1@example.com` | `Campus@123` |
+| Faculty | `faculty@example.com` | `Campus@123` |
 | Student | `student1@example.com` | `Campus@123` |
 | Super Admin | `superadmin@campusflow.app` | `CampusFlow@Super2026!` |
 
