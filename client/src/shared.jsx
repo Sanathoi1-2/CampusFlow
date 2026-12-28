@@ -60,7 +60,7 @@ import { Submissions, Profile, printReceipt } from "./extra.jsx";
 import { Attendance, MyAttendance } from "./academic.jsx";
 export const API =
   import.meta.env.VITE_API_URL ||
-  (import.meta.env.PROD ? "/api" : "http://localhost:5000/api");
+  "https://campusflow-5tlx.onrender.com/api";
 export const configs = {
   results: {
     title: "Exam Results",
