@@ -32,7 +32,24 @@ dotenv.config({ path: path.resolve(__dirname, "../../.env") });
 const app = express();
 app.set("trust proxy", 1);
 const prod = process.env.NODE_ENV === "production";
-app.use(cors({ origin: process.env.CLIENT_URL || !prod }));
+const allowedOrigins = (process.env.CLIENT_URL || "http://localhost:5173")
+  .split(",")
+  .map((origin) => origin.trim())
+  .filter(Boolean);
+
+app.use(
+  cors({
+    origin: (origin, callback) => {
+      // Allow requests without an Origin header (e.g. server-to-server)
+      if (!origin || allowedOrigins.includes(origin)) {
+        return callback(null, true);
+      }
+
+      return callback(new Error(`CORS blocked origin: ${origin}`));
+    },
+    credentials: true,
+  })
+);
 app.use((_req, res, next) => {
   res.set({
     "X-Content-Type-Options": "nosniff",

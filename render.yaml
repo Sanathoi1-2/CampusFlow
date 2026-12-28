@@ -1,30 +1,37 @@
+
 services:
   - type: web
     name: campusflow
     runtime: node
+
     buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
+
     envVars:
-      - {key: NODE_ENV, value: production}
-      - {key: MONGODB_URI, sync: false}
-      - {key: JWT_SECRET, generateValue: true}
-      - {key: SUPER_ADMIN_EMAIL, sync: false}
-      - {key: SUPER_ADMIN_PASSWORD, sync: false}
-      - {key: SMTP_URL, sync: false}
-      - {key: MAIL_FROM, sync: false}
-      - {key: CLIENT_URL, sync: false}
+      - key: NODE_ENV
+        value: production
 
-PORT=5000
-MONGODB_URI=mongodb+srv://sanathoinongthombam7_db_user:UimglhlhFFbFjjto@cluster0.uentk0t.mongodb.net/
-JWT_SECRET=1d94364621002a5e5b02c73008a16a5ee7bf99bd0fb6ae3c23d0beb523af5b8b
-CLIENT_URL=http://localhost:5173
+      - key: MONGODB_URI
+        sync: false
 
-# Creates the single Super Admin on first start (password: 10+ characters)
-SUPER_ADMIN_EMAIL=superadmin@campusflow.app
-SUPER_ADMIN_PASSWORD=SuperManagement
+      - key: JWT_SECRET
+        sync: false
 
-# Optional real email, e.g. smtps://user%40gmail.com:APP_PASSWORD@smtp.gmail.com
-SMTP_USER=sanathoinongthombam7@gmail.com
-SMTP_PASS=gsex ewoq gxev nsjt
-MAIL_FROM=sanathoinongthombam7@gmail.com
+      - key: SUPER_ADMIN_EMAIL
+        sync: false
+
+      - key: SUPER_ADMIN_PASSWORD
+        sync: false
+
+      - key: SMTP_USER
+        sync: false
+
+      - key: SMTP_PASS
+        sync: false
+
+      - key: MAIL_FROM
+        sync: false
+
+      - key: CLIENT_URL
+        sync: false
